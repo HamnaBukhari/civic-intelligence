@@ -71,7 +71,7 @@ async function createExternalTestDatabase(connectionString: string) {
     await initializeSchema(pool);
   } catch (error) {
     await pool.end().catch(() => undefined);
-    if (created) await admin.query(`DROP DATABASE "${databaseName}" WITH (FORCE)`).catch(() => undefined);
+    if (created) await admin.query(`DROP DATABASE "${databaseName}"`).catch(() => undefined);
     await admin.end();
     throw error;
   }
@@ -82,7 +82,9 @@ async function createExternalTestDatabase(connectionString: string) {
     async close() {
       await pool.end();
       try {
-        await admin.query(`DROP DATABASE "${databaseName}" WITH (FORCE)`);
+        // Let PostgreSQL wait for pool disconnects instead of force-terminating
+        // sockets that may still be completing their shutdown on fast runners.
+        await admin.query(`DROP DATABASE "${databaseName}"`);
       } finally {
         await admin.end();
       }
