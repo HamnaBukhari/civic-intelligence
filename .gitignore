@@ -1,0 +1,21 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+.env
+.env.*
+!.env.example
+*.log
+.local/
+.sf/
+coverage/
+playwright-report/
+test-results/
+
+# Private project workspace material is excluded from the portfolio.
+.agents/
+.config/
+.replit
+attached_assets/*.txt
