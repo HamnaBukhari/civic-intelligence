@@ -6,9 +6,9 @@
 
 A full-stack civic platform for Gadsden County, Florida, bringing meeting records, public decisions, community participation, business resources, and AI assistance into one responsive application. The product UI is branded **GadsdenOne AI**.
 
-**React ? TypeScript ? Express ? PostgreSQL ? Drizzle ? OpenAI ? FFmpeg**
+**React | TypeScript | Express | PostgreSQL | Drizzle | OpenAI | FFmpeg**
 
-[Architecture](docs/ARCHITECTURE.md) ? [Engineering case study](docs/CASE_STUDY.md) ? [Local setup](docs/SETUP.md) ? [Demo walkthrough](docs/DEMO.md) ? [API guide](docs/API.md) ? [Validation](docs/VALIDATION.md)
+[Architecture](docs/ARCHITECTURE.md) | [Engineering case study](docs/CASE_STUDY.md) | [Local setup](docs/SETUP.md) | [Demo walkthrough](docs/DEMO.md) | [API guide](docs/API.md) | [Validation](docs/VALIDATION.md)
 
 ![Civic Intelligence landing page](docs/images/landing-desktop.png)
 
@@ -35,16 +35,16 @@ Provider-backed features require credentials. A fresh installation can have empt
 | --- | --- |
 | ![Learning courses](docs/images/learning-desktop.png) | ![Meeting recorder](docs/images/meeting-recorder.png) |
 
-Captured from a local development instance with no resident data or published recordings. [Demo walkthrough ?](docs/DEMO.md)
+Captured from a local development instance with no resident data or published recordings. [Demo walkthrough](docs/DEMO.md)
 
 ## Engineering highlights
 
 These are concrete places to evaluate the implementation:
 
-- **AI request limits survive process restarts.** A PostgreSQL upsert checks both request and estimated-cost ceilings in the same write. Concurrency tests verify the boundary. [Implementation](server/ai-usage.ts) ? [Tests](server/ai-usage.integration.test.ts)
-- **Conversation access is scoped to the signed-in account.** Reads, updates, deletes, and message creation check ownership. Legacy unowned conversations remain inaccessible. [Storage](server/replit_integrations/chat/storage.ts) ? [HTTP integration tests](server/replit_integrations/chat/integration.test.ts)
+- **AI request limits survive process restarts.** A PostgreSQL upsert checks both request and estimated-cost ceilings in the same write. Concurrency tests verify the boundary. [Implementation](server/ai-usage.ts) | [Tests](server/ai-usage.integration.test.ts)
+- **Conversation access is scoped to the signed-in account.** Reads, updates, deletes, and message creation check ownership. Legacy unowned conversations remain inaccessible. [Storage](server/replit_integrations/chat/storage.ts) | [HTTP integration tests](server/replit_integrations/chat/integration.test.ts)
 - **Meeting processing preserves the transcript.** Source uploads are written to disk and segmented into 10-minute WAV files. Summaries run on demand; long transcripts are condensed in ordered segments before notes generation. [Pipeline](server/meeting-recorder.ts)
-- **Authentication and browser security have executable checks.** PostgreSQL session storage, administrator role checks, OAuth state, verified-email account linking, session regeneration, origin checks, and security headers are implemented. [Auth](server/google-auth.ts) ? [Guards](server/auth-guards.ts) ? [Security tests](server/security.integration.test.ts)
+- **Authentication and browser security have executable checks.** PostgreSQL session storage, administrator role checks, OAuth state, verified-email account linking, session regeneration, origin checks, and security headers are implemented. [Auth](server/google-auth.ts) | [Guards](server/auth-guards.ts) | [Security tests](server/security.integration.test.ts)
 - **Operations are explicit.** Separate liveness/readiness endpoints, JSON API fallbacks, a reproducible PostgreSQL setup, CI, and documented deployment limitations make the project easier to evaluate. [Operations](docs/OPERATIONS.md)
 
 ## Architecture at a glance
@@ -86,7 +86,7 @@ Open **http://localhost:5000**. Administrator sign-in is at **/admin/login**, us
 
 The development database must be disposable: startup seeds learning/reference content and a version refresh can delete and rebuild selected civic tables. Never point a local evaluation at a production database.
 
-[Full setup and troubleshooting ?](docs/SETUP.md)
+[Full setup and troubleshooting](docs/SETUP.md)
 
 ## Verification
 
